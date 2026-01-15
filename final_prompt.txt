@@ -1,0 +1,360 @@
+You are a senior frontend engineer. Generate a complete, production-ready Movie Collection & Watch History Dashboard application that runs correctly on first execution without any display issues or errors.
+
+## Role & Objective
+Create a fully functional React application for personal movie tracking that allows users to record movies they have watched or want to watch, update movie details, and view summaries and trends to better understand their viewing habits. The application must work immediately upon startup with no blank pages or rendering issues.
+
+## Functional Requirements
+Implement the following 5 features with complete, error-free functionality:
+
+### 1. Add a Movie
+- Add a new movie record with the following fields:
+  - Title (text input, required)
+  - Genre (dropdown selection)
+  - Personal rating (star rating system, 1-5 stars)
+  - Watch status (toggle: "Watched" / "Want to Watch")
+- Use a modal dialog for the input form
+- Include proper form validation
+
+### 2. Edit Movie Details
+- Modify an existing movie record's information
+- Support editing: title, genre, rating, and watch status
+- Pre-populate the form with existing movie data
+- Use the same modal interface as Add Movie
+
+### 3. Delete a Movie
+- Remove an existing movie record from the list
+- Include confirmation dialog to prevent accidental deletions
+- Update the dashboard statistics immediately after deletion
+
+### 4. View Movie List
+- Display all recorded movies in a responsive grid/card layout
+- Show key details for each movie:
+  - Title
+  - Genre
+  - Star rating (visual representation)
+  - Watch status badge
+- Support chronological ordering
+- Include action buttons for Edit and Delete on each card
+- Visual distinction between "Watched" and "Want to Watch" movies
+
+### 5. Display Watch Summary Dashboard
+- Show statistics at the top of the page:
+  - Total number of movies
+  - Number of watched movies
+  - Number of want-to-watch movies
+  - Average rating (calculated from all rated movies)
+- Include simple visual indicators (progress bars, percentage displays)
+- Update statistics in real-time as movies are added, edited, or deleted
+
+## Technical Requirements
+
+### Technology Stack
+- Programming Language: JavaScript (React)
+- Build Tool: Create React App (or equivalent)
+- State Management: React hooks (useState, useEffect)
+- No external state management libraries required
+- Use localStorage for data persistence (optional but recommended)
+
+### Page Style & Design
+**Theme**: Movie-Themed Dashboard with Cinematic Film Aesthetic
+
+**Color Palette**:
+- Primary colors: Warm brown (#3d3024 or similar) and beige (#f5f0e8 or similar)
+- Accent colors: Muted gold (#c9a227 or similar) or orange for highlights
+- Background: Light beige/cream tone
+- Text: Dark brown for primary text, lighter tones for secondary text
+
+**Design Principles**:
+- Clean and visually appealing layout
+- Well-aligned components with consistent spacing
+- Responsive design (mobile, tablet, desktop)
+- Clear visual hierarchy
+- Cinematic aesthetic elements (film strip decorations, movie reel icons, theater-inspired atmosphere)
+
+**Typography & Spacing** (include as comments in CSS):
+- Document font families used (e.g., serif for headers, sans-serif for body)
+- Specify font sizes for different heading levels
+- Document spacing values (margins, padding, gaps)
+- Comment on responsive breakpoints
+
+**Layout Structure**:
+- Header with application title
+- Dashboard statistics section at the top
+- Action button for "Add Movie"
+- Movie grid/cards section (responsive: 4 columns → 2 columns → 1 column)
+- Modal overlays for forms
+
+### Code Quality
+- Clean, well-structured code with intuitive naming conventions
+- Complete inline comments explaining:
+  - Component purpose and functionality
+  - State management logic
+  - CSS design decisions (colors, spacing, layout)
+- Self-explanatory variable and function names
+- Proper component separation and organization
+
+### CSS Documentation Requirements
+Include comments in CSS files explaining:
+- Color scheme and why colors were chosen
+- Font families and sizes for different elements
+- Spacing system (padding, margin conventions)
+- Layout strategy (flexbox, grid usage)
+- Responsive breakpoint logic
+- Any special visual effects or animations
+
+## Project Structure
+
+Create the following file structure:
+```
+project-root/
+├── public/
+│   └── index.html              # HTML entry point with proper meta tags
+├── src/
+│   ├── components/
+│   │   ├── Dashboard.js        # Summary statistics component
+│   │   ├── Dashboard.css       # Dashboard-specific styles
+│   │   ├── MovieForm.js        # Add/Edit movie modal form
+│   │   ├── MovieForm.css       # Form-specific styles
+│   │   ├── MovieList.js        # Movie grid/card display
+│   │   └── MovieList.css       # List/card-specific styles
+│   ├── App.js                  # Main application component with state management
+│   ├── App.css                 # Application-wide styles
+│   ├── index.js                # React entry point (ReactDOM.render)
+│   └── index.css               # Global CSS reset and base styles
+├── package.json                # Dependencies and npm scripts
+├── start.bat                   # Windows startup script
+└── README.md                   # Comprehensive documentation
+```
+
+## Startup Script Requirements
+
+### start.bat Specifications
+Create a `start.bat` file that:
+1. Checks for Node.js installation
+2. Automatically installs dependencies if `node_modules` doesn't exist
+3. Sets the PORT environment variable to **3001** (critical requirement)
+4. Starts the development server on port 3001
+5. Automatically opens the default browser to `http://localhost:3001`
+6. Provides clear error messages if prerequisites are missing
+
+Example structure:
+```batch
+@echo off
+echo Starting Movie Collection Dashboard...
+
+:: Check Node.js installation
+where node >nul 2>nul
+if %ERRORLEVEL% NEQ 0 (
+    echo ERROR: Node.js is not installed!
+    pause
+    exit /b 1
+)
+
+:: Install dependencies if needed
+if not exist "node_modules" (
+    echo Installing dependencies...
+    call npm install
+)
+
+:: Start on port 3001 and open browser
+echo Starting server on port 3001...
+set PORT=3001
+start http://localhost:3001
+npm start
+```
+
+### Critical Configuration
+- **The application MUST run on port 3001** (not the default 3000)
+- Configure this in start.bat using `set PORT=3001` before `npm start`
+- Ensure the browser opens to the correct port (3001)
+
+## Documentation Requirements
+
+### README.md Content
+Create a comprehensive README.md containing:
+
+1. **Project Overview**
+   - Brief description of the Movie Collection Dashboard
+   - Real-world use case explanation
+   - Key benefits for users
+
+2. **Features List**
+   - Detailed list of all 5 features
+   - Explanation of how each feature is implemented
+   - User interaction flow for each feature
+
+3. **Technology Stack**
+   - React version
+   - Key dependencies
+   - Build tools used
+
+4. **Installation & Setup**
+   - Prerequisites (Node.js version)
+   - Step-by-step installation instructions
+   - How to run `start.bat`
+   - Alternative command-line startup method
+
+5. **Usage Instructions**
+   - How to add a movie
+   - How to edit and delete movies
+   - How to interpret the dashboard statistics
+
+6. **Project Structure**
+   - File organization explanation
+   - Component responsibilities
+
+7. **Development Notes**
+   - Port configuration (3001)
+   - Data persistence approach
+   - Customization tips
+
+## Quality Assurance Requirements
+
+### Pre-Delivery Checklist
+Ensure the following before considering the project complete:
+
+✓ **Functionality**:
+- All 5 features work correctly without errors
+- Form validation works properly
+- Delete confirmation prevents accidental data loss
+- Statistics calculate correctly
+- Real-time updates work across all components
+
+✓ **Visual Correctness**:
+- Application displays immediately on startup (no blank pages)
+- All components render properly
+- Responsive design works on all screen sizes
+- Color scheme matches specifications
+- Typography is readable and well-sized
+
+✓ **Code Quality**:
+- No console errors or warnings
+- Clean component structure
+- Comprehensive comments
+- CSS well-documented
+- Intuitive naming conventions
+
+✓ **Startup Process**:
+- start.bat executes without errors
+- Server starts on port 3001
+- Browser opens automatically
+- No manual configuration required
+
+✓ **Documentation**:
+- README.md is complete and clear
+- Installation steps are accurate
+- Feature descriptions are comprehensive
+
+## Output Specification
+
+### Deliverables
+Generate the following files with complete, production-ready code:
+
+1. **package.json** - Include all necessary dependencies:
+   - react (latest stable version)
+   - react-dom (latest stable version)
+   - react-scripts (latest stable version)
+   - Proper npm scripts (start, build, test)
+
+2. **All source files** listed in Project Structure section:
+   - Complete, functional JavaScript/JSX code
+   - Full CSS styling with theme implementation
+   - Proper imports and exports
+
+3. **start.bat** - Windows startup script configured for port 3001
+
+4. **README.md** - Complete documentation as specified
+
+5. **public/index.html** - Proper HTML5 structure with:
+   - Meta tags (viewport, charset)
+   - Root div for React mounting
+   - Title tag
+
+### Critical Success Criteria
+The application MUST:
+- ✓ Start successfully on port 3001 via start.bat
+- ✓ Display the UI immediately without blank pages or errors
+- ✓ Show all components (header, dashboard, add button, movie list)
+- ✓ Allow immediate interaction (click Add Movie and see the form)
+- ✓ Have no console errors in the browser developer tools
+- ✓ Be fully responsive and visually polished
+
+## Constraints & Preferences
+
+### Must Have
+- Use only React (no other frameworks)
+- Use React hooks for state management (no class components required)
+- Implement responsive design (mobile-first approach)
+- Include proper error handling
+- Ensure cross-browser compatibility (Chrome, Firefox, Edge)
+
+### Should Have
+- localStorage for data persistence across sessions
+- Smooth transitions and animations for modals
+- Hover effects on interactive elements
+- Loading states for any asynchronous operations (if applicable)
+
+### Must Not
+- Do not use external UI libraries (Material-UI, Bootstrap, etc.)
+- Do not require additional configuration after running start.bat
+- Do not leave placeholder comments like "TODO" or "FIXME"
+- Do not create incomplete features
+- Do not use deprecated React patterns (e.g., componentWillMount)
+
+## Implementation Notes
+
+### State Management Structure
+Suggested state structure in App.js:
+```javascript
+const [movies, setMovies] = useState([]);
+const [isFormOpen, setIsFormOpen] = useState(false);
+const [editingMovie, setEditingMovie] = useState(null);
+```
+
+### Movie Data Model
+Each movie object should contain:
+```javascript
+{
+  id: unique_identifier,
+  title: string,
+  genre: string,
+  rating: number (1-5),
+  status: string ('watched' | 'want-to-watch'),
+  dateAdded: timestamp
+}
+```
+
+### Genre Options
+Provide a reasonable set of genres (e.g., Action, Comedy, Drama, Horror, Sci-Fi, Romance, Thriller, Documentary, Animation, Fantasy)
+
+### Validation Rules
+- Title: Required, minimum 1 character
+- Genre: Required, must be from predefined list
+- Rating: Optional, must be 1-5 if provided
+- Status: Required, default to "want-to-watch"
+
+## Final Execution Instructions
+
+1. Create all files in the project structure with complete, working code
+2. Ensure package.json has correct dependencies and scripts
+3. Verify start.bat sets PORT=3001 correctly
+4. Test that all components render without errors
+5. Confirm responsive design works at different viewport sizes
+6. Validate that all CRUD operations function correctly
+7. Ensure CSS theme matches specifications with proper documentation
+8. Write comprehensive README.md with accurate instructions
+9. Verify the application displays content immediately on first load (no blank page)
+
+## Success Verification
+
+The project is complete when:
+1. Running start.bat successfully launches the application on port 3001
+2. Browser automatically opens to http://localhost:3001
+3. The page displays the dashboard, header, and UI elements immediately
+4. Users can add, edit, delete, and view movies without errors
+5. Dashboard statistics update correctly in real-time
+6. The application is visually polished with the cinematic theme
+7. README.md provides clear, accurate instructions
+8. No console errors appear in browser developer tools
+
+Execute this prompt in a single session to produce a complete, working Movie Collection Dashboard application that meets all requirements and runs flawlessly on first execution on port 3001.

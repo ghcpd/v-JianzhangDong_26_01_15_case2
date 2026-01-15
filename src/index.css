@@ -1,0 +1,51 @@
+/**
+ * index.css - Global Styles and Reset
+ * 
+ * This file contains global CSS reset and base styles for the application.
+ * 
+ * Design Notes:
+ * - Using system font stack for optimal performance and native feel
+ * - Box-sizing border-box applied globally for intuitive sizing
+ * - Smooth scrolling enabled for better UX
+ */
+
+/* CSS Reset and Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* Remove default button styles */
+button {
+  font-family: inherit;
+}
+
+/* Remove default input styles */
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Accessibility - Focus visible for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}

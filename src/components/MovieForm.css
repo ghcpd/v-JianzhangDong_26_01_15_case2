@@ -1,0 +1,342 @@
+/**
+ * MovieForm.css - Styles for Movie Form Modal
+ * 
+ * Design System:
+ * ============================================================================
+ * 
+ * Colors (Movie Theme - Warm Brown & Beige):
+ * - Modal Overlay: rgba(20, 15, 10, 0.85) - Dark cinematic backdrop
+ * - Modal Background: #f5f0e8 - Warm beige
+ * - Header Background: linear-gradient(135deg, #5d4e37, #3d3024) - Rich brown
+ * - Primary Text: #3d3024 - Dark brown
+ * - Accent/Highlight: #c9a227 - Muted gold
+ * - Button Hover: #d4af37 - Warm gold
+ * - Star Active: #c9a227 - Gold for filled stars
+ * - Star Inactive: #d4c8b8 - Muted beige for empty stars
+ * - Error: #b8473d - Muted red
+ * 
+ * Typography:
+ * - Modal Title: 1.5rem, 600 weight
+ * - Form Labels: 0.875rem, 600 weight
+ * - Input Text: 1rem
+ * 
+ * Spacing:
+ * - Modal Padding: 0 (header/content have own padding)
+ * - Content Padding: 24px
+ * - Form Group Margin: 20px bottom
+ * - Input Padding: 12px 16px
+ * 
+ * Effects:
+ * - Modal Shadow: 0 20px 60px rgba(0, 0, 0, 0.4)
+ * - Input Focus: 2px solid gold accent
+ * - Button Hover: Scale transform + shadow
+ * ============================================================================
+ */
+
+/* Modal Overlay - Semi-transparent dark background */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(20, 15, 10, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal Content Container */
+.modal-content {
+  background-color: #f5f0e8;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal Header - Rich brown gradient */
+.modal-header {
+  background: linear-gradient(135deg, #5d4e37, #3d3024);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 16px 16px 0 0;
+}
+
+.modal-title {
+  color: #f5f0e8;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Close Button */
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: #f5f0e8;
+  font-size: 2rem;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+  line-height: 1;
+}
+
+.modal-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Form Container */
+.movie-form {
+  padding: 24px;
+}
+
+/* Form Group - Container for label + input */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Form Labels */
+.form-label {
+  display: block;
+  color: #3d3024;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.required {
+  color: #c9a227;
+}
+
+/* Text Input */
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid #d4c8b8;
+  border-radius: 8px;
+  background-color: #faf8f5;
+  color: #3d3024;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #c9a227;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
+}
+
+.form-input.error {
+  border-color: #b8473d;
+}
+
+.form-input::placeholder {
+  color: #a09080;
+}
+
+/* Select Dropdown */
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid #d4c8b8;
+  border-radius: 8px;
+  background-color: #faf8f5;
+  color: #3d3024;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%233d3024' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #c9a227;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
+}
+
+/* Error Message */
+.error-message {
+  display: block;
+  color: #b8473d;
+  font-size: 0.75rem;
+  margin-top: 6px;
+}
+
+/* Star Rating Container */
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  padding: 4px;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star-btn.filled {
+  color: #c9a227;
+}
+
+.star-btn.empty {
+  color: #d4c8b8;
+}
+
+.star-btn:hover {
+  transform: scale(1.2);
+  color: #d4af37;
+}
+
+.rating-text {
+  color: #6b5c4a;
+  font-size: 0.875rem;
+  margin-left: 12px;
+}
+
+/* Watch Status Toggle */
+.status-toggle {
+  display: flex;
+  gap: 12px;
+}
+
+.status-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 2px solid #d4c8b8;
+  border-radius: 8px;
+  background-color: #faf8f5;
+  color: #6b5c4a;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.status-btn:hover {
+  border-color: #c9a227;
+  background-color: rgba(201, 162, 39, 0.1);
+}
+
+.status-btn.active {
+  border-color: #c9a227;
+  background-color: #c9a227;
+  color: #ffffff;
+}
+
+.status-icon {
+  font-size: 1rem;
+}
+
+/* Form Actions - Button Container */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e5ddd0;
+}
+
+/* Cancel Button */
+.btn-cancel {
+  flex: 1;
+  padding: 12px 24px;
+  border: 2px solid #d4c8b8;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #6b5c4a;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background-color: #e5ddd0;
+  border-color: #c9b8a0;
+}
+
+/* Submit Button */
+.btn-submit {
+  flex: 1;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #c9a227, #d4af37);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(201, 162, 39, 0.4);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+/* Responsive Styles */
+@media (max-width: 480px) {
+  .modal-content {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .modal-header {
+    border-radius: 0;
+  }
+
+  .status-toggle {
+    flex-direction: column;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+}

@@ -1,0 +1,295 @@
+/**
+ * App.css - Main Application Styles
+ * 
+ * Design System:
+ * ============================================================================
+ * 
+ * Color Palette (Movie-Themed - Warm Brown & Beige):
+ * 
+ * Primary Colors:
+ * - Deep Brown:    #3d3024 - Used for dark backgrounds and primary text
+ * - Warm Brown:    #5d4e37 - Used for secondary elements
+ * - Medium Brown:  #6b5c4a - Used for body text
+ * - Light Brown:   #8b7a68 - Used for muted text
+ * 
+ * Neutral Colors:
+ * - Warm Beige:    #f5f0e8 - Primary background color
+ * - Light Beige:   #faf8f5 - Card backgrounds
+ * - Cream:         #e5ddd0 - Borders and dividers
+ * - Muted Beige:   #d4c8b8 - Disabled states
+ * 
+ * Accent Colors:
+ * - Gold:          #c9a227 - Primary accent, highlights, active states
+ * - Warm Gold:     #d4af37 - Hover states
+ * - Dark Gold:     #9a7d1a - Text on gold backgrounds
+ * - Orange:        #d4763d - Secondary accent (sparingly used)
+ * 
+ * Typography:
+ * ============================================================================
+ * 
+ * Font Family:
+ * - Primary: System font stack (-apple-system, BlinkMacSystemFont, etc.)
+ * - This ensures optimal performance and native feel across platforms
+ * 
+ * Font Sizes:
+ * - App Title:     2rem (32px)
+ * - App Subtitle:  1rem (16px)
+ * - Section Title: 1.5rem (24px)
+ * - Body Text:     1rem (16px)
+ * - Small Text:    0.875rem (14px)
+ * - Caption:       0.75rem (12px)
+ * 
+ * Font Weights:
+ * - Regular: 400
+ * - Medium:  500
+ * - Semibold: 600
+ * - Bold:    700
+ * 
+ * Spacing:
+ * ============================================================================
+ * 
+ * Base Unit: 4px
+ * 
+ * Common Spacings:
+ * - xs:  4px
+ * - sm:  8px
+ * - md:  16px
+ * - lg:  24px
+ * - xl:  32px
+ * - 2xl: 48px
+ * - 3xl: 64px
+ * 
+ * Layout:
+ * ============================================================================
+ * 
+ * Container Max Width: 1200px
+ * Container Padding: 20px (mobile), 40px (desktop)
+ * 
+ * Border Radius:
+ * - Small:  4px
+ * - Medium: 8px
+ * - Large:  12px
+ * - XL:     16px
+ * 
+ * Shadows:
+ * - Subtle: 0 2px 4px rgba(0, 0, 0, 0.05)
+ * - Medium: 0 4px 12px rgba(0, 0, 0, 0.08)
+ * - Strong: 0 8px 24px rgba(0, 0, 0, 0.12)
+ * - Modal:  0 20px 60px rgba(0, 0, 0, 0.4)
+ * ============================================================================
+ */
+
+/* Main App Container */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f0e8;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(201, 162, 39, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(93, 78, 55, 0.05) 0%, transparent 50%);
+}
+
+/* ============================================================================
+   Header Section - Cinematic Film Aesthetic
+   ============================================================================ */
+
+.app-header {
+  background: linear-gradient(135deg, #3d3024 0%, #5d4e37 50%, #4a3c2e 100%);
+  padding: 32px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Decorative film strip pattern on header */
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #c9a227 0px,
+    #c9a227 20px,
+    transparent 20px,
+    transparent 30px
+  );
+}
+
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #c9a227 0px,
+    #c9a227 20px,
+    transparent 20px,
+    transparent 30px
+  );
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.film-reel-icon {
+  font-size: 3rem;
+  margin-bottom: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.app-title {
+  color: #f5f0e8;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.5px;
+}
+
+.app-subtitle {
+  color: #c9a227;
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* ============================================================================
+   Main Content Area
+   ============================================================================ */
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+/* ============================================================================
+   Action Bar - Add Movie Button
+   ============================================================================ */
+
+.action-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 24px 0;
+}
+
+.btn-add-movie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #c9a227, #d4af37);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
+}
+
+.btn-add-movie:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201, 162, 39, 0.4);
+}
+
+.btn-add-movie:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.btn-text {
+  /* Inherits font styles from parent button */
+  display: inline;
+}
+
+/* ============================================================================
+   Footer Section
+   ============================================================================ */
+
+.app-footer {
+  background-color: #3d3024;
+  padding: 20px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.app-footer p {
+  color: #a09080;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* ============================================================================
+   Responsive Adjustments
+   ============================================================================ */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 24px 16px;
+  }
+
+  .app-title {
+    font-size: 1.5rem;
+  }
+
+  .film-reel-icon {
+    font-size: 2.5rem;
+  }
+
+  .app-main {
+    padding: 24px 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .app-header {
+    padding: 20px 12px;
+  }
+
+  .app-title {
+    font-size: 1.25rem;
+  }
+
+  .app-subtitle {
+    font-size: 0.875rem;
+  }
+
+  .app-main {
+    padding: 16px 12px;
+  }
+
+  .action-bar {
+    justify-content: stretch;
+  }
+
+  .btn-add-movie {
+    width: 100%;
+    justify-content: center;
+  }
+}

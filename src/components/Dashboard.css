@@ -1,0 +1,290 @@
+/**
+ * Dashboard.css - Styles for Summary Dashboard Component
+ * 
+ * Design System:
+ * ============================================================================
+ * 
+ * Colors (Movie Theme - Warm Brown & Beige with Gold Accents):
+ * - Dashboard Background: linear-gradient(135deg, #4a3c2e, #3d3024) - Rich brown
+ * - Card Background: rgba(250, 248, 245, 0.95) - Semi-transparent warm beige
+ * - Card Border: rgba(201, 162, 39, 0.3) - Light gold border
+ * - Primary Text: #3d3024 - Dark brown
+ * - Secondary Text: #6b5c4a - Medium brown
+ * - Stat Value: #c9a227 - Gold accent
+ * - Progress Bar BG: rgba(201, 162, 39, 0.2) - Light gold
+ * - Watched Progress: linear-gradient(90deg, #c9a227, #d4af37) - Gold gradient
+ * - Want Progress: linear-gradient(90deg, #a08060, #b8956d) - Brown gradient
+ * 
+ * Layout:
+ * - Grid: 4 columns on large screens, responsive down to 1
+ * - Card Padding: 20px
+ * - Grid Gap: 20px
+ * - Section Padding: 24px
+ * - Border Radius: 16px (section), 12px (cards)
+ * 
+ * Typography:
+ * - Section Title: 1.25rem, 600 weight
+ * - Stat Value: 2.5rem, 700 weight
+ * - Stat Label: 0.75rem, 500 weight, uppercase
+ * 
+ * Effects:
+ * - Card Shadow: 0 4px 12px rgba(0, 0, 0, 0.1)
+ * - Glass-morphism effect with backdrop-filter
+ * - Progress bar animations
+ * - Film strip decoration
+ * ============================================================================
+ */
+
+/* Dashboard Section Container */
+.dashboard {
+  background: linear-gradient(135deg, #4a3c2e 0%, #3d3024 100%);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Section Title */
+.dashboard-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f0e8;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+}
+
+.title-icon {
+  font-size: 1.125rem;
+}
+
+/* Stats Grid - Responsive 4-column layout */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Individual Stat Card */
+.stat-card {
+  background: rgba(250, 248, 245, 0.95);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Stat Icon */
+.stat-icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+/* Stat Content - Value and Label */
+.stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  color: #c9a227;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  color: #6b5c4a;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Film Strip Decoration for Total Movies Card */
+.stat-decoration {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.15;
+}
+
+.film-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.film-frame {
+  width: 24px;
+  height: 16px;
+  background-color: #3d3024;
+  border-radius: 2px;
+}
+
+/* Progress Bar Container */
+.progress-container {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Progress Bar Track */
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background-color: rgba(201, 162, 39, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Progress Bar Fill */
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* Watched Progress - Gold gradient */
+.watched-fill {
+  background: linear-gradient(90deg, #c9a227, #d4af37);
+}
+
+/* Want to Watch Progress - Brown gradient */
+.want-fill {
+  background: linear-gradient(90deg, #a08060, #b8956d);
+}
+
+/* Progress Text Percentage */
+.progress-text {
+  color: #6b5c4a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Average Rating Stars */
+.rating-visual {
+  margin-top: 12px;
+}
+
+.average-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.average-stars .star {
+  font-size: 1.25rem;
+}
+
+.average-stars .star.filled {
+  color: #c9a227;
+}
+
+.average-stars .star.half {
+  color: #c9a227;
+  position: relative;
+}
+
+.average-stars .star.half::after {
+  content: '★';
+  position: absolute;
+  left: 0;
+  color: #d4c8b8;
+  clip-path: inset(0 0 0 50%);
+}
+
+.average-stars .star.empty {
+  color: #d4c8b8;
+}
+
+/* Quick Insights Section */
+.quick-insights {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(245, 240, 232, 0.2);
+}
+
+.insight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: rgba(245, 240, 232, 0.1);
+  border-radius: 8px;
+}
+
+.insight-icon {
+  font-size: 1.125rem;
+}
+
+.insight-text {
+  color: #f5f0e8;
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+/* Responsive Adjustments */
+
+/* Tablet - 2 columns */
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile - Single column */
+@media (max-width: 540px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .stat-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .stat-icon {
+    margin-bottom: 0;
+  }
+
+  .stat-content {
+    flex: 1;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+
+  .progress-container {
+    margin-top: 8px;
+  }
+
+  .rating-visual {
+    margin-top: 8px;
+  }
+
+  .stat-decoration {
+    display: none;
+  }
+}

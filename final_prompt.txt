@@ -1,0 +1,39 @@
+You are a senior frontend engineer. Please generate a complete UI Case sample according to the following requirements:
+
+1. Real-world Use Case: Local Movie Collection & Watch History Dashboard for personal movie tracking, allowing users to record movies they have watched or want to watch, update movie details, and view summaries and trends to better understand their viewing habits.
+
+2. Functional Requirements: Implement the following 5 features:
+   (1) Add a Movie
+       Add a new movie record with title, genre, personal rating, and watch status (Watched / Want to Watch).
+   (2) Edit Movie Details
+       Modify an existing movie record's information, including title, genre, rating, and watch status.
+   (3) Delete a Movie
+       Remove an existing movie record from the list.
+   (4) View Movie List
+       Display all recorded movies in a chronological list or table format, showing key details such as title, genre, rating, and watch status.
+   (5) Display Watch Summary Dashboard
+       Show a summary dashboard with total number of movies, number of watched movies, number of want-to-watch movies, and average rating, including simple visual indicators
+
+3. Technical Requirements:
+   - Programming language: JavaScript (React)
+   - Page style: Movie-Themed Dashboard with Cinematic Film Aesthetic
+   - Layout should be clean and visually appealing, with an overall color tone of warm brown and beige as primary colors, accent with muted gold or orange for highlights.
+   - UI should be aesthetically pleasing, well-aligned, responsive, with clear visual hierarchy.
+   - Include comments or documentation about fonts, colors, spacing, and layout for easier UI aesthetics evaluation.
+
+4. Startup Script:
+   - Generate a `start.bat` file that can start the project on Windows with a single click or command and automatically open the default browser to view the page.
+   - Ensure the startup process is simple, with no hidden dependencies or complex configuration.
+
+5. Documentation:
+   - Generate a `README.md` file containing:
+     - Project overview and real-world use case.
+     - List of features and explanation of how each feature is implemented.
+     - Instructions on how to run `start.bat` to view the UI.
+     - Any dependency installation or environment requirements (if applicable).
+   - Documentation should be clear and easy to follow so anyone can replicate the setup.
+
+6. Additional Requirements:
+   - Code should be clean, with intuitive naming and complete comments.
+   - UI output and test logs should be self-explanatory.
+   - Use a clear project structure.

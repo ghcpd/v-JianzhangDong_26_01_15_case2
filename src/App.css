@@ -1,0 +1,793 @@
+/**
+ * Movie Collection Dashboard - Global Styles
+ * 
+ * DESIGN PHILOSOPHY:
+ * This stylesheet implements a cinematic, warm aesthetic for a personal movie tracking application.
+ * The design evokes the feeling of a vintage cinema with modern usability.
+ * 
+ * COLOR PALETTE:
+ * - Primary Background: #f5f1e8 (Warm beige - reminiscent of old film reels)
+ * - Secondary Background: #3d2817 (Deep brown - like cinema seats)
+ * - Accent Gold: #d4a574 (Muted gold - cinema curtains and highlights)
+ * - Text Primary: #2d1810 (Dark brown - high contrast for readability)
+ * - Text Secondary: #6b5644 (Medium brown - secondary information)
+ * - Success Green: #6b8e23 (Olive green - for "watched" status)
+ * - Warning Orange: #d4763f (Muted orange - for "want to watch")
+ * 
+ * TYPOGRAPHY:
+ * - Headings: 'Playfair Display' (Elegant serif for cinematic feel)
+ * - Body: 'Lato' (Clean sans-serif for readability)
+ * - Font sizes: 14px base, scaled up for hierarchy
+ * 
+ * SPACING SYSTEM:
+ * - Base unit: 8px
+ * - Small: 8px, Medium: 16px, Large: 24px, XL: 32px
+ * - Consistent margins and padding throughout
+ * 
+ * LAYOUT:
+ * - Max width: 1400px (optimal reading width)
+ * - Responsive design with mobile-first approach
+ * - Card-based layout for visual organization
+ * - Grid system for dashboard statistics
+ */
+
+/* ==========================================
+   GLOBAL RESET & BASE STYLES
+   ========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f1e8; /* Warm beige background */
+  color: #2d1810; /* Dark brown text */
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   APP CONTAINER & LAYOUT
+   ========================================== */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Styles */
+.app-header {
+  background: linear-gradient(135deg, #3d2817 0%, #5a3d2a 100%); /* Deep brown gradient */
+  color: #f5f1e8;
+  padding: 32px 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.app-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.title-icon {
+  display: inline-block;
+  margin-right: 12px;
+  font-size: 52px;
+  vertical-align: middle;
+}
+
+.app-subtitle {
+  font-size: 18px;
+  color: #d4a574; /* Gold accent */
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* Main Container */
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  flex: 1;
+  width: 100%;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+/* Footer Styles */
+.app-footer {
+  background-color: #3d2817;
+  color: #d4a574;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+/* ==========================================
+   DASHBOARD COMPONENT STYLES
+   ========================================== */
+
+.dashboard {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 4px 12px rgba(61, 40, 23, 0.1);
+  border: 2px solid #d4a574; /* Gold border */
+}
+
+.dashboard-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #3d2817;
+  margin-bottom: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.film-icon {
+  font-size: 36px;
+  margin-right: 12px;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* Stat Card Styles */
+.stat-card {
+  background: linear-gradient(135deg, #f5f1e8 0%, #ebe3d5 100%);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 2px solid transparent;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card-primary {
+  border-color: #8b7355;
+}
+
+.stat-card-primary:hover {
+  border-color: #6b5644;
+}
+
+.stat-card-success {
+  border-color: #6b8e23;
+}
+
+.stat-card-success:hover {
+  border-color: #577520;
+}
+
+.stat-card-pending {
+  border-color: #d4763f;
+}
+
+.stat-card-pending:hover {
+  border-color: #b85f2f;
+}
+
+.stat-card-rating {
+  border-color: #d4a574;
+}
+
+.stat-card-rating:hover {
+  border-color: #c0915a;
+}
+
+.stat-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: #3d2817;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-value-sub {
+  font-size: 20px;
+  color: #6b5644;
+  font-weight: 400;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #6b5644;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Progress Bar */
+.progress-container {
+  margin-top: 24px;
+}
+
+.progress-label {
+  font-size: 16px;
+  color: #3d2817;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.progress-bar {
+  height: 24px;
+  background-color: #ebe3d5;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #d4a574;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6b8e23 0%, #8fbc3f 100%);
+  transition: width 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ==========================================
+   MOVIE FORM COMPONENT STYLES
+   ========================================== */
+
+.movie-form-container {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 4px 12px rgba(61, 40, 23, 0.1);
+  border: 2px solid #8b7355;
+}
+
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: #3d2817;
+  margin-bottom: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.movie-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d2817;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Input Styles */
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 2px solid #d4a574;
+  border-radius: 8px;
+  background-color: #f5f1e8;
+  color: #2d1810;
+  font-family: 'Lato', sans-serif;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #8b7355;
+  box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.1);
+}
+
+.form-input::placeholder {
+  color: #9b8774;
+}
+
+/* Rating Slider */
+.rating-container {
+  padding: 8px 0;
+}
+
+.rating-slider {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #d4a574 0%, #d4763f 100%);
+  outline: none;
+  -webkit-appearance: none;
+  margin-bottom: 12px;
+}
+
+.rating-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3d2817;
+  cursor: pointer;
+  border: 3px solid #d4a574;
+  transition: transform 0.2s ease;
+}
+
+.rating-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.rating-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3d2817;
+  cursor: pointer;
+  border: 3px solid #d4a574;
+  transition: transform 0.2s ease;
+}
+
+.rating-slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+
+.rating-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: #f5f1e8;
+  border-radius: 8px;
+  border: 1px solid #d4a574;
+}
+
+.rating-stars {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.rating-number {
+  font-size: 18px;
+  font-weight: 700;
+  color: #3d2817;
+}
+
+/* Radio Buttons */
+.radio-group {
+  display: flex;
+  gap: 24px;
+  padding: 12px 0;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: #2d1810;
+  transition: color 0.3s ease;
+}
+
+.radio-label:hover {
+  color: #d4763f;
+}
+
+.radio-input {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  cursor: pointer;
+  accent-color: #d4a574;
+}
+
+.radio-text {
+  font-weight: 500;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  justify-content: center;
+}
+
+/* Button Styles */
+.btn {
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #d4a574 0%, #c0915a 100%);
+  color: #2d1810;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #c0915a 0%, #a87d48 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: #6b5644;
+  color: #f5f1e8;
+}
+
+.btn-secondary:hover {
+  background-color: #5a4736;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================
+   MOVIE LIST COMPONENT STYLES
+   ========================================== */
+
+.movie-list-container {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 4px 12px rgba(61, 40, 23, 0.1);
+  border: 2px solid #8b7355;
+}
+
+.list-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #3d2817;
+  margin-bottom: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-icon {
+  font-size: 80px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 20px;
+  color: #6b5644;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.empty-subtext {
+  font-size: 16px;
+  color: #9b8774;
+}
+
+/* Table Styles */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.movie-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #f5f1e8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-header {
+  background: linear-gradient(135deg, #3d2817 0%, #5a3d2a 100%);
+  color: #f5f1e8;
+  padding: 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #d4a574;
+}
+
+.table-row {
+  border-bottom: 1px solid #d4a574;
+  transition: background-color 0.2s ease;
+}
+
+.table-row:hover {
+  background-color: #ebe3d5;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-cell {
+  padding: 16px;
+  font-size: 15px;
+  color: #2d1810;
+}
+
+.cell-number {
+  font-weight: 700;
+  color: #6b5644;
+  text-align: center;
+  width: 50px;
+}
+
+.cell-title {
+  min-width: 200px;
+}
+
+.cell-genre {
+  min-width: 120px;
+}
+
+.cell-rating {
+  min-width: 140px;
+}
+
+.cell-status {
+  min-width: 150px;
+}
+
+.cell-date {
+  min-width: 120px;
+  color: #6b5644;
+}
+
+.cell-actions {
+  min-width: 180px;
+}
+
+/* Genre Tag */
+.genre-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: #ebe3d5;
+  border: 1px solid #d4a574;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d2817;
+}
+
+/* Rating Display in List */
+.rating-stars-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 18px;
+}
+
+.rating-number-small {
+  font-size: 13px;
+  color: #6b5644;
+  font-weight: 600;
+}
+
+.rating-none {
+  color: #9b8774;
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.status-watched {
+  background-color: #d4f4dd;
+  color: #2d5016;
+  border: 1px solid #6b8e23;
+}
+
+.status-want-to-watch {
+  background-color: #ffe4d6;
+  color: #8b3e16;
+  border: 1px solid #d4763f;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Lato', sans-serif;
+}
+
+.btn-edit {
+  background-color: #d4a574;
+  color: #2d1810;
+}
+
+.btn-edit:hover {
+  background-color: #c0915a;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.btn-delete {
+  background-color: #d4763f;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #b85f2f;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media screen and (max-width: 768px) {
+  .app-title {
+    font-size: 32px;
+  }
+
+  .app-subtitle {
+    font-size: 14px;
+  }
+
+  .app-container {
+    padding: 16px;
+  }
+
+  .dashboard,
+  .movie-form-container,
+  .movie-list-container {
+    padding: 20px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .stat-value {
+    font-size: 32px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .radio-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Make table scrollable on mobile */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .movie-table {
+    min-width: 800px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .btn-action {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY & PRINT STYLES
+   ========================================== */
+
+/* Focus styles for keyboard navigation */
+button:focus,
+input:focus,
+select:focus {
+  outline: 3px solid #d4a574;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .app-header,
+  .app-footer,
+  .movie-form-container {
+    display: none;
+  }
+
+  .app {
+    background: white;
+  }
+
+  .dashboard,
+  .movie-list-container {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+}
